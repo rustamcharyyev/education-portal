@@ -1,0 +1,14 @@
+<svg width="640" height="720" viewBox="0 0 640 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="720" rx="40" fill="#DBEAFE"/>
+  <circle cx="124" cy="128" r="92" fill="#93C5FD"/>
+  <circle cx="518" cy="596" r="108" fill="#BFDBFE"/>
+  <rect x="126" y="450" width="388" height="216" rx="108" fill="#0F172A"/>
+  <ellipse cx="320" cy="282" rx="120" ry="144" fill="#E9B98D"/>
+  <path d="M194 286C194 190.484 250.412 112 320 112C389.588 112 446 190.484 446 286V314H194V286Z" fill="#111827"/>
+  <path d="M220 238C250 170 304 154 350 154C400 154 432 188 442 244C402 220 372 214 332 214C292 214 258 222 220 238Z" fill="#1F2937"/>
+  <circle cx="278" cy="282" r="11" fill="#111827"/>
+  <circle cx="364" cy="282" r="11" fill="#111827"/>
+  <path d="M286 356C302 370 339 372 354 356" stroke="#92400E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M248 432C274 458 364 460 390 432" stroke="#D89A63" stroke-width="14" stroke-linecap="round"/>
+  <text x="320" y="614" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="40" font-weight="700">Myrat</text>
+</svg>

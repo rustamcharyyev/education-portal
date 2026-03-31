@@ -1,0 +1,14 @@
+<svg width="640" height="720" viewBox="0 0 640 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="720" rx="40" fill="#FCE7F3"/>
+  <circle cx="514" cy="136" r="90" fill="#FBCFE8"/>
+  <circle cx="124" cy="606" r="110" fill="#DDD6FE"/>
+  <rect x="122" y="456" width="396" height="210" rx="105" fill="#3F3CBB"/>
+  <ellipse cx="320" cy="286" rx="120" ry="146" fill="#F2C6A0"/>
+  <path d="M196 266C196 164.379 251.516 92 320 92C388.484 92 444 164.379 444 266V340H196V266Z" fill="#4C1D95"/>
+  <path d="M228 230C244 180 282 144 326 144C380 144 420 178 438 232C410 214 386 206 354 206C312 206 278 218 228 230Z" fill="#6D28D9"/>
+  <circle cx="278" cy="286" r="11" fill="#312E81"/>
+  <circle cx="364" cy="286" r="11" fill="#312E81"/>
+  <path d="M282 362C302 378 342 378 360 362" stroke="#9A3412" stroke-width="10" stroke-linecap="round"/>
+  <path d="M248 434C274 468 362 470 390 434" stroke="#D89A63" stroke-width="14" stroke-linecap="round"/>
+  <text x="320" y="614" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="40" font-weight="700">Gulsat</text>
+</svg>

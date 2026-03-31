@@ -1,65 +1,176 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-export default function Home() {
+import {
+  CourseCard,
+  DepartmentShowcase,
+  EmptyState,
+  FeatureList,
+  SectionHeading,
+  StaffShowcase,
+  StatGrid,
+  SupportGrid,
+} from "@/components/site-ui";
+import { ImmersiveHero } from "@/components/immersive-hero";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { getCurrentUser } from "@/lib/auth";
+import { getFeaturedCourses } from "@/lib/data";
+import { studentBenefits } from "@/lib/site-content";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const user = await getCurrentUser();
+
+  let featuredCourses: Awaited<ReturnType<typeof getFeaturedCourses>> = [];
+  let setupError = "";
+
+  try {
+    featuredCourses = await getFeaturedCourses(3);
+  } catch (error) {
+    setupError =
+      error instanceof Error
+        ? error.message
+        : "Database bilen birleşmek başartmady.";
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="container-page space-y-12">
+      <ImmersiveHero user={Boolean(user)} />
+
+      <ScrollReveal>
+        <StatGrid />
+      </ScrollReveal>
+
+      {setupError ? (
+        <ScrollReveal>
+          <section data-reveal className="section-card motion-card p-6 sm:p-8">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="space-y-3">
+                <h2 className="text-2xl font-semibold text-slate-950">
+                  Gurnama maglumatlary
+                </h2>
+                <p className="max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
+                  Portal interfeýsi taýyn, ýöne maglumat bazasy heniz birikdirilmedi:
+                  {` ${setupError}`}
+                </p>
+                <p className="text-sm leading-7 text-slate-600 sm:text-base">
+                  `.env.local` sazlap, `database/schema.sql` import edip, soň
+                  `npm run db:seed` işlediň.
+                </p>
+              </div>
+              <Link
+                href="/courses"
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 font-semibold text-white transition hover:bg-sky-600"
+              >
+                Interfeýsi synap gör
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </section>
+        </ScrollReveal>
+      ) : null}
+
+      <ScrollReveal>
+        <section className="space-y-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <SectionHeading
+              eyebrow="Meşhur programmalarymyz"
+              title="Talyplaryň iň köp saýlaýan kurslary"
+              description="Portalda görkezilen kurs kartlary indi has baý maglumat berýär: dereje, sapak sany, ýazylanlaryň sany we degişli sahypa üçin çalt geçiş."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <Link
+              data-reveal
+              href="/courses"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700"
+            >
+              Ähli kurslary gör
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {featuredCourses.length === 0 ? (
+            <EmptyState
+              title="Kurslar ýakynda şu ýerde peýda bolar"
+              description="Häzirki wagtda görkezilýän meşhur kurs ýok, ýöne portal dizaýny taýyn. Täze kurslar goşulanda talyplar olary owadan kartlar bilen görerler."
+              href="/courses"
+              actionLabel="Kataloga geç"
+            />
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {featuredCourses.map((course) => (
+                <CourseCard key={course.id} course={course} ctaLabel="Jikme-jik" />
+              ))}
+            </div>
+          )}
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <StaffShowcase />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <DepartmentShowcase />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div data-reveal className="section-card motion-card p-6 sm:p-8">
+            <SectionHeading
+              eyebrow="Näme üçin has amatly?"
+              title="Portal indi has doly we ulanyjy-dosty"
+              description="Boş görünýän ýerler peýdaly kontent bilen dolduryldy we her esasy sahypa ulanyjynyň indiki ädimini görkezýär."
+            />
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {studentBenefits.map((benefit) => (
+                <article
+                  key={benefit.title}
+                  data-reveal
+                  className="motion-card rounded-3xl border border-slate-200 bg-white p-5"
+                >
+                  <h3 className="text-lg font-semibold text-slate-950">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">
+                    {benefit.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div data-reveal className="section-card motion-card p-6 sm:p-8">
+            <SectionHeading
+              eyebrow="Talyp goldawy"
+              title="Her ädimde ýol görkeziji bar"
+              description="Girişden başlap kurs saýlawyna çenli ulanyjy özüni ýitiren ýaly duýmaly däl."
+            />
+            <div className="mt-6">
+              <FeatureList
+                items={[
+                  "Baş sahypada fakultet, mentorlar we goldaw hyzmatlary görünýär.",
+                  "Kurs sahypalarynda has gowy gurluş, düşnükli düwmeler we boş ýagdaýlar bar.",
+                  "Profil we auth ekranlarynda ulanyjy üçin peýdaly maglumatlar goşuldy.",
+                ]}
+              />
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <section className="grid gap-6 lg:grid-cols-[1fr_1.05fr]">
+          <div data-reveal className="section-card motion-card p-6 sm:p-8">
+            <SectionHeading
+              eyebrow="Akademik hyzmatlar"
+              title="Sorag ýüze çykanda kim kömek eder?"
+              description="Frontend ulanyjylar üçin portalda diňe düwmeler däl, eýsem arka tarapda duran işgärler hem görkezilýär."
+            />
+          </div>
+          <SupportGrid />
+        </section>
+      </ScrollReveal>
     </div>
   );
 }

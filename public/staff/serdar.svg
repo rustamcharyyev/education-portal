@@ -1,0 +1,14 @@
+<svg width="640" height="720" viewBox="0 0 640 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="720" rx="40" fill="#EDE9FE"/>
+  <circle cx="510" cy="132" r="90" fill="#C4B5FD"/>
+  <circle cx="136" cy="604" r="112" fill="#A5B4FC"/>
+  <rect x="124" y="454" width="392" height="212" rx="106" fill="#1E1B4B"/>
+  <ellipse cx="320" cy="284" rx="120" ry="144" fill="#E7B68C"/>
+  <path d="M194 282C194 188.516 250.412 110 320 110C389.588 110 446 188.516 446 282V322H194V282Z" fill="#172554"/>
+  <path d="M220 232C250 170 304 150 360 156C402 160 432 188 442 236C406 220 376 214 336 214C294 214 258 220 220 232Z" fill="#312E81"/>
+  <circle cx="278" cy="284" r="11" fill="#0F172A"/>
+  <circle cx="364" cy="284" r="11" fill="#0F172A"/>
+  <path d="M286 358C306 372 340 372 356 358" stroke="#92400E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M248 432C274 456 364 458 392 432" stroke="#D89A63" stroke-width="14" stroke-linecap="round"/>
+  <text x="320" y="614" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="40" font-weight="700">Serdar</text>
+</svg>
